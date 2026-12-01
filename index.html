@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timezone Meeting Planner</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#1d4ed8;color:white;border:0;cursor:pointer}
+.result{background:#dbeafe;padding:15px;margin:10px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Timezone Meeting Planner</h1>
+<label>Meeting Date and Time</label>
+<input id="meeting" type="datetime-local">
+<label>First Location</label>
+<select id="zone1">
+<option value="Asia/Dhaka">Dhaka</option>
+<option value="Asia/Tokyo">Tokyo</option>
+<option value="Asia/Dubai">Dubai</option>
+<option value="Europe/London">London</option>
+<option value="Europe/Paris">Paris</option>
+<option value="America/New_York">New York</option>
+<option value="Australia/Sydney">Sydney</option>
+</select>
+<label>Second Location</label>
+<select id="zone2">
+<option value="Asia/Tokyo">Tokyo</option>
+<option value="Asia/Dhaka">Dhaka</option>
+<option value="Asia/Dubai">Dubai</option>
+<option value="Europe/London">London</option>
+<option value="Europe/Paris">Paris</option>
+<option value="America/New_York">New York</option>
+<option value="Australia/Sydney">Sydney</option>
+</select>
+<button id="convert">Compare Meeting Times</button>
+<div id="result"></div>
+</main>
+<script>
+const meeting=document.getElementById("meeting");
+const zone1=document.getElementById("zone1");
+const zone2=document.getElementById("zone2");
+const result=document.getElementById("result");
+
+function formatTime(date,zone){
+return new Intl.DateTimeFormat("en-US",{
+timeZone:zone,
+dateStyle:"full",
+timeStyle:"short"
+}).format(date);
+}
+document.getElementById("convert").onclick=()=>{
+if(!meeting.value){
+result.textContent="Select a meeting date and time.";
+return;
+}
+const date=new Date(meeting.value);
+if(!Number.isFinite(date.getTime())){
+result.textContent="Enter a valid date and time.";
+return;
+}
+result.innerHTML="";
+[
+["Location 1",zone1.value],
+["Location 2",zone2.value]
+].forEach(([label,zone])=>{
+const div=document.createElement("div");
+div.className="result";
+const heading=document.createElement("strong");
+heading.textContent=label+" — "+zone;
+const p=document.createElement("p");
+p.textContent=formatTime(date,zone);
+div.append(heading,p);
+result.append(div);
+});
+};
+</script>
+</main>
+</body>
+</html>
