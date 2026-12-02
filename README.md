@@ -1,1 +1,12 @@
-# timezone-meeting-planner
+# Timezone Meeting Planner
+
+A simple tool for planning meetings across time zones.
+
+## Features
+- Select time zones
+- Enter meeting times
+- Compare local times
+- Plan international meetings
+
+## Purpose
+To make scheduling across time zones easier.
