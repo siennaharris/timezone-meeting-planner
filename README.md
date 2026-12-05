@@ -12,3 +12,5 @@ A simple tool for planning meetings across time zones.
 To make scheduling across time zones easier.
 ## Usage
 Select different time zones to compare suitable meeting times.
+## Project Goals
+Simplify meeting coordination across different time zones.
