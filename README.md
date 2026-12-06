@@ -14,3 +14,6 @@ To make scheduling across time zones easier.
 Select different time zones to compare suitable meeting times.
 ## Project Goals
 Simplify meeting coordination across different time zones.
+## Key Benefits
+- Easier timezone comparisons
+- Better meeting coordination
