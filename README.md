@@ -17,3 +17,5 @@ Simplify meeting coordination across different time zones.
 ## Key Benefits
 - Easier timezone comparisons
 - Better meeting coordination
+## Future Improvements
+- Add overlapping working hour suggestions.
