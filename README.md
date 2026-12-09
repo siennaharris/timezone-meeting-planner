@@ -19,3 +19,5 @@ Simplify meeting coordination across different time zones.
 - Better meeting coordination
 ## Future Improvements
 - Add overlapping working hour suggestions.
+## Usage Tips
+Consider participants' local working hours.
