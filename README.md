@@ -21,3 +21,5 @@ Simplify meeting coordination across different time zones.
 - Add overlapping working hour suggestions.
 ## Usage Tips
 Consider participants' local working hours.
+## Maintenance Notes
+Review meeting conversions during timezone changes.
